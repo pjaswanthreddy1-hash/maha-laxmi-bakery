@@ -49,6 +49,20 @@ function formatPhone(raw: string): string {
   return `+${digits}`;
 }
 
+function WhatsAppIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.616 4.647 1.787 6.672L2.667 29.333l6.83-1.79a13.28 13.28 0 0 0 6.507 1.694h.005c7.362 0 13.324-5.973 13.324-13.333 0-3.562-1.388-6.912-3.908-9.43a13.25 13.25 0 0 0-9.421-3.807Zm0 24.32h-.004a11.06 11.06 0 0 1-5.641-1.546l-.405-.24-4.053 1.062 1.081-3.952-.264-.42a11.035 11.035 0 0 1-1.695-5.887c0-6.114 4.974-11.088 11.093-11.088 2.961 0 5.744 1.154 7.837 3.249a11.02 11.02 0 0 1 3.243 7.844c-.002 6.114-4.977 11.088-11.196 11.088Zm6.082-8.304c-.333-.167-1.973-.974-2.279-1.085-.306-.111-.528-.167-.751.167-.222.334-.862 1.085-1.056 1.307-.195.223-.39.25-.723.084-.333-.167-1.407-.519-2.68-1.654-.991-.884-1.66-1.976-1.855-2.31-.195-.334-.021-.514.146-.68.15-.15.333-.39.5-.584.167-.195.222-.334.333-.556.111-.223.056-.417-.028-.584-.083-.167-.751-1.808-1.029-2.476-.271-.651-.546-.563-.751-.573-.194-.01-.417-.012-.639-.012-.222 0-.584.083-.89.417-.306.334-1.167 1.14-1.167 2.781 0 1.641 1.195 3.226 1.362 3.449.167.222 2.352 3.591 5.698 5.036.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.973-.807 2.251-1.586.278-.779.278-1.446.195-1.586-.083-.139-.306-.222-.639-.389Z" />
+    </svg>
+  );
+}
+
 export function CustomerMenu({ initialData }: { initialData: MenuData }) {
   const [menu, setMenu] = useState<MenuData>(initialData);
   const [activeNav, setActiveNav] = useState<string>(initialData.categories[0]?.id || 'cakes');
@@ -642,9 +656,6 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
               Instagram: @{menu.settings.instagram.replace(/^@/, '')}
             </a>
           )}
-          <a href="/admin" className="footer-admin-link">
-            Manage Menu
-          </a>
         </div>
       </footer>
 
@@ -657,7 +668,7 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
       >
-        <MessageCircle size={26} />
+        <WhatsAppIcon size={30} />
       </a>
 
       {/* FLOATING CART BUTTON */}
@@ -793,7 +804,7 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
 
                   <div className="modal-actions">
                     <button type="submit" className="btn-wa">
-                      <MessageCircle size={18} /> Send Order on WhatsApp
+                      <WhatsAppIcon size={19} /> Send Order on WhatsApp
                     </button>
                     <button
                       type="button"
@@ -937,7 +948,7 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
 
               <div className="modal-actions">
                 <button type="submit" className="btn-wa">
-                  <MessageCircle size={18} /> Send Booking on WhatsApp
+                  <WhatsAppIcon size={19} /> Send Booking on WhatsApp
                 </button>
               </div>
             </form>
@@ -994,7 +1005,7 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
               </div>
               <div className="modal-actions">
                 <button type="submit" className="btn-wa">
-                  <MessageCircle size={18} /> Send Query on WhatsApp
+                  <WhatsAppIcon size={19} /> Send Query on WhatsApp
                 </button>
               </div>
             </form>
