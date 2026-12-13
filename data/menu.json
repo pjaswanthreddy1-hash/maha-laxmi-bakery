@@ -202,7 +202,7 @@
       "description": "Sweet bakery bun generously filled with whipped cream",
       "image": "/menu/cream-bun.jpg",
       "price": 25,
-      "inStock": false
+      "inStock": true
     },
     {
       "id": "dilkush",
@@ -277,7 +277,7 @@
       "inStock": true
     }
   ],
-  "updatedAt": "2026-12-13T14:35:19.588Z",
+  "updatedAt": "2026-12-13T14:35:21.891Z",
   "_storage": {
     "mode": "github",
     "repo": "pjaswanthreddy1-hash/maha-laxmi-bakery",
