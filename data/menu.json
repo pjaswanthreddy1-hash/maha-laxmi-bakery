@@ -59,7 +59,7 @@
           "price": 300
         }
       ],
-      "inStock": true
+      "inStock": false
     },
     {
       "id": "pineapple-cake",
@@ -277,7 +277,7 @@
       "inStock": true
     }
   ],
-  "updatedAt": "2026-12-13T14:36:17.649Z",
+  "updatedAt": "2026-12-13T14:56:57.608Z",
   "_storage": {
     "mode": "github",
     "repo": "pjaswanthreddy1-hash/maha-laxmi-bakery",
