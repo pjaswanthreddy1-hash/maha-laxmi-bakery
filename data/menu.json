@@ -1,0 +1,285 @@
+{
+  "settings": {
+    "name": "Maha Laxmi Bakery",
+    "subtitle": "Home Made Food",
+    "tagline1": "Freshly Baked, Made with Love ♡",
+    "tagline2": "Homemade cakes, warm puffs & everyday bakery delights",
+    "whatsapp": "919963747473",
+    "instagram": "",
+    "address": "Rajiv Gruha Kalpa, Sandaiah Nagar, Papireddy Nagar, Chanda Nagar, Hyderabad, Telangana 500019",
+    "fssai": "23625032003908",
+    "deliveryNote": "Choose Uber / Rapido rider, local delivery, or quick store pickup"
+  },
+  "categories": [
+    {
+      "id": "cakes",
+      "name": "Cakes",
+      "subtitle": "Fresh cream cakes baked to order",
+      "callout": "Birthday & Custom Cakes Available · Customization at Extra Cost"
+    },
+    {
+      "id": "puffs",
+      "name": "Puffs & Fresh Bites",
+      "subtitle": "Flaky golden puffs & Hyderabadi specials"
+    },
+    {
+      "id": "breads",
+      "name": "Bread & Bun",
+      "subtitle": "Soft daily bakes straight from the oven"
+    },
+    {
+      "id": "burgers",
+      "name": "Burger & Hot Dog",
+      "subtitle": "Warm bakery buns loaded fresh"
+    },
+    {
+      "id": "pastries",
+      "name": "Pastries",
+      "subtitle": "Freshly layered cream pastry slices"
+    },
+    {
+      "id": "jar-cakes",
+      "name": "Jar Cake",
+      "subtitle": "Rich layered cake in a handy jar"
+    }
+  ],
+  "items": [
+    {
+      "id": "chocolate-truffle-cake",
+      "name": "Chocolate Truffle Cake",
+      "categoryId": "cakes",
+      "dietary": "egg",
+      "badge": "Bestseller",
+      "description": "Rich dark chocolate sponge glazed with silky truffle ganache",
+      "image": "/menu/chocolate-truffle-cake.jpg",
+      "variants": [
+        {
+          "id": "500g",
+          "label": "500 g",
+          "price": 300
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "id": "pineapple-cake",
+      "name": "Pineapple Cake",
+      "categoryId": "cakes",
+      "dietary": "egg",
+      "description": "Light vanilla sponge layered with juicy pineapple & fresh cream",
+      "image": "/menu/pineapple-cake.jpg",
+      "variants": [
+        {
+          "id": "500g",
+          "label": "500 g",
+          "price": 220
+        },
+        {
+          "id": "1kg",
+          "label": "1 kg",
+          "price": 400
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "id": "black-forest-cake",
+      "name": "Black Forest Cake",
+      "categoryId": "cakes",
+      "dietary": "egg",
+      "badge": "Bestseller",
+      "description": "Chocolate sponge, whipped cream, dark chocolate shavings & cherries",
+      "image": "/menu/black-forest-cake.jpg",
+      "variants": [
+        {
+          "id": "500g",
+          "label": "500 g",
+          "price": 280
+        },
+        {
+          "id": "1kg",
+          "label": "1 kg",
+          "price": 480
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "id": "butterscotch-cake",
+      "name": "Butterscotch Cake",
+      "categoryId": "cakes",
+      "dietary": "egg",
+      "description": "Caramel cream cake topped with crunchy butterscotch praline",
+      "image": "/menu/butterscotch-cake.jpg",
+      "variants": [
+        {
+          "id": "500g",
+          "label": "500 g",
+          "price": 260
+        },
+        {
+          "id": "1kg",
+          "label": "1 kg",
+          "price": 450
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "id": "strawberry-cake",
+      "name": "Strawberry Cake",
+      "categoryId": "cakes",
+      "dietary": "egg",
+      "description": "Soft berry-glazed cream cake with sweet strawberry finish",
+      "image": "/menu/strawberry-cake.jpg",
+      "variants": [
+        {
+          "id": "500g",
+          "label": "500 g",
+          "price": 260
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "id": "veg-puff",
+      "name": "Veg Puff",
+      "categoryId": "puffs",
+      "dietary": "veg",
+      "badge": "Popular",
+      "description": "Crispy flaky puff stuffed with spiced bakery vegetable masala",
+      "image": "/menu/veg-puff.jpg",
+      "price": 25,
+      "inStock": true
+    },
+    {
+      "id": "egg-puff",
+      "name": "Egg Puff",
+      "categoryId": "puffs",
+      "dietary": "egg",
+      "badge": "Bestseller",
+      "description": "Golden layered puff pastry baked with masala-spiced egg",
+      "image": "/menu/egg-puff.jpg",
+      "price": 25,
+      "inStock": true
+    },
+    {
+      "id": "chicken-puff",
+      "name": "Chicken Puff",
+      "categoryId": "puffs",
+      "dietary": "non-veg",
+      "description": "Flaky golden puff filled with savory spiced chicken masala",
+      "image": "/menu/chicken-puff.jpg",
+      "price": 30,
+      "inStock": true
+    },
+    {
+      "id": "dilpasand",
+      "name": "Dilpasand",
+      "categoryId": "puffs",
+      "dietary": "egg",
+      "badge": "Special",
+      "description": "Classic Hyderabadi sweet puff filled with coconut & tutti-frutti",
+      "image": "/menu/dilpasand.jpg",
+      "price": 25,
+      "inStock": true
+    },
+    {
+      "id": "milk-bread",
+      "name": "Milk Bread",
+      "categoryId": "breads",
+      "dietary": "veg",
+      "description": "Soft, fluffy homemade milk bread loaf baked fresh daily",
+      "image": "/menu/milk-bread.jpg",
+      "price": 45,
+      "inStock": true
+    },
+    {
+      "id": "cream-bun",
+      "name": "Cream Bun",
+      "categoryId": "breads",
+      "dietary": "veg",
+      "description": "Sweet bakery bun generously filled with whipped cream",
+      "image": "/menu/cream-bun.jpg",
+      "price": 25,
+      "inStock": true
+    },
+    {
+      "id": "dilkush",
+      "name": "Dilkush",
+      "categoryId": "breads",
+      "dietary": "egg",
+      "description": "Traditional sweet coconut-stuffed golden baked bakery slice",
+      "image": "/menu/dilkush.jpg",
+      "price": 25,
+      "inStock": true
+    },
+    {
+      "id": "egg-hot-dog",
+      "name": "Egg Hot Dog",
+      "categoryId": "burgers",
+      "dietary": "egg",
+      "description": "Soft sesame bun loaded with spiced egg, crunchy veggies & sauce",
+      "image": "/menu/egg-hot-dog.jpg",
+      "price": 35,
+      "inStock": true
+    },
+    {
+      "id": "chicken-burger",
+      "name": "Chicken Burger",
+      "categoryId": "burgers",
+      "dietary": "non-veg",
+      "description": "Crispy spiced chicken patty in a toasted sesame bun",
+      "image": "/menu/chicken-burger.jpg",
+      "price": 50,
+      "inStock": false
+    },
+    {
+      "id": "pineapple-pastry",
+      "name": "Pineapple Pastry",
+      "categoryId": "pastries",
+      "dietary": "egg",
+      "description": "Fluffy pineapple cream slice topped with a sweet cherry",
+      "image": "/menu/pineapple-pastry.jpg",
+      "price": 40,
+      "inStock": true
+    },
+    {
+      "id": "butterscotch-pastry",
+      "name": "Butterscotch Pastry",
+      "categoryId": "pastries",
+      "dietary": "egg",
+      "description": "Caramel cream pastry slice with crunchy praline bits",
+      "image": "/menu/butterscotch-pastry.jpg",
+      "price": 40,
+      "inStock": true
+    },
+    {
+      "id": "black-forest-pastry",
+      "name": "Black Forest Pastry",
+      "categoryId": "pastries",
+      "dietary": "egg",
+      "badge": "Bestseller",
+      "description": "Rich chocolate cream slice topped with dark chocolate curls",
+      "image": "/menu/black-forest-pastry.jpg",
+      "price": 45,
+      "inStock": true
+    },
+    {
+      "id": "oreo-jar-cake",
+      "name": "Oreo Jar Cake",
+      "categoryId": "jar-cakes",
+      "dietary": "egg",
+      "badge": "Special",
+      "description": "Layered chocolate cake, velvety cream & crushed Oreo cookies",
+      "image": "/menu/oreo-jar-cake.jpg",
+      "price": 65,
+      "inStock": true
+    }
+  ],
+  "updatedAt": "2026-12-13T13:43:18.711Z",
+  "_storage": {
+    "mode": "local",
+    "isVercelWithoutGitHub": false
+  }
+}
