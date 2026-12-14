@@ -111,6 +111,85 @@ export function AdminPanel() {
   // Settings form state
   const [settingsDraft, setSettingsDraft] = useState<StoreSettings | null>(null);
 
+  const itemModalRef = useRef(itemModalOpen);
+  const catModalRef = useRef(catModalOpen);
+  const tabRef = useRef(tab);
+  const lastBackRef = useRef(0);
+
+  useEffect(() => {
+    itemModalRef.current = itemModalOpen;
+  }, [itemModalOpen]);
+  useEffect(() => {
+    catModalRef.current = catModalOpen;
+  }, [catModalOpen]);
+  useEffect(() => {
+    tabRef.current = tab;
+  }, [tab]);
+
+  const ensureBackGuard = () => {
+    if (typeof window !== 'undefined' && !window.history.state?.mlbAdminGuard) {
+      window.history.pushState(
+        { mlbAdminGuard: true },
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+  };
+
+  // Handle mobile hardware / swipe Back button gracefully on Admin panel
+  useEffect(() => {
+    const baseUrl = window.location.pathname + window.location.search;
+    if (!window.history.state?.mlbAdminGuard) {
+      window.history.replaceState({ mlbAdminBase: true }, '', baseUrl);
+    }
+
+    // Push guard on first user gesture so Chrome Android does not skip it
+    const onFirstGesture = () => {
+      if (!window.history.state?.mlbAdminGuard) {
+        window.history.pushState({ mlbAdminGuard: true }, '', baseUrl);
+      }
+    };
+    window.addEventListener('pointerdown', onFirstGesture, { passive: true, once: true });
+    window.addEventListener('keydown', onFirstGesture, { passive: true, once: true });
+
+    const onPopState = () => {
+      if (itemModalRef.current) {
+        setItemModalOpen(false);
+        window.history.pushState({ mlbAdminGuard: true }, '', baseUrl);
+        return;
+      }
+      if (catModalRef.current) {
+        setCatModalOpen(false);
+        window.history.pushState({ mlbAdminGuard: true }, '', baseUrl);
+        return;
+      }
+      if (tabRef.current !== 'items') {
+        setTab('items');
+        window.history.pushState({ mlbAdminGuard: true }, '', baseUrl);
+        return;
+      }
+      const now = Date.now();
+      if (now - lastBackRef.current < 2500) {
+        window.history.back();
+        return;
+      }
+      lastBackRef.current = now;
+      setToast('Press back again to exit');
+      setTimeout(
+        () => setToast((prev) => (prev === 'Press back again to exit' ? null : prev)),
+        2400
+      );
+      window.history.pushState({ mlbAdminGuard: true }, '', baseUrl);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+    };
+  }, []);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 2600);
@@ -208,6 +287,7 @@ export function AdminPanel() {
       { id: '500g', label: '500 g', price: 250 },
       { id: '1kg', label: '1 kg', price: 450 },
     ]);
+    ensureBackGuard();
     setItemModalOpen(true);
   };
 
@@ -232,6 +312,7 @@ export function AdminPanel() {
         { id: '1kg', label: '1 kg', price: (item.price ?? 250) * 2 },
       ]);
     }
+    ensureBackGuard();
     setItemModalOpen(true);
   };
 
@@ -342,6 +423,7 @@ export function AdminPanel() {
     setCatName('');
     setCatSubtitle('');
     setCatCallout('');
+    ensureBackGuard();
     setCatModalOpen(true);
   };
 
@@ -350,6 +432,7 @@ export function AdminPanel() {
     setCatName(cat.name);
     setCatSubtitle(cat.subtitle || '');
     setCatCallout(cat.callout || '');
+    ensureBackGuard();
     setCatModalOpen(true);
   };
 
@@ -589,14 +672,20 @@ export function AdminPanel() {
             <button
               type="button"
               className={`admin-tab ${tab === 'categories' ? 'active' : ''}`}
-              onClick={() => setTab('categories')}
+              onClick={() => {
+                ensureBackGuard();
+                setTab('categories');
+              }}
             >
               Categories ({menu.categories.length})
             </button>
             <button
               type="button"
               className={`admin-tab ${tab === 'settings' ? 'active' : ''}`}
-              onClick={() => setTab('settings')}
+              onClick={() => {
+                ensureBackGuard();
+                setTab('settings');
+              }}
             >
               Store Info
             </button>

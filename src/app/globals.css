@@ -65,10 +65,10 @@ button {
 
 /* ==================== HERO ==================== */
 .hero {
-  background: radial-gradient(circle at 50% 25%, #1d2e21 0%, var(--forest) 58%, var(--forest-deep) 100%);
+  background: linear-gradient(180deg, var(--forest) 0%, var(--forest) 68%, var(--forest-deep) 100%);
   color: #fff;
   text-align: center;
-  padding: 28px 16px 32px;
+  padding: 10px 16px 18px;
   position: relative;
   border-bottom: 3px solid var(--gold);
 }
@@ -82,23 +82,19 @@ button {
 }
 
 .hero-logo-wrap {
-  width: 146px;
-  height: 146px;
-  border-radius: 50%;
-  padding: 4px;
-  background: radial-gradient(circle, rgba(228, 180, 72, 0.32), rgba(228, 180, 72, 0.04) 72%);
+  width: 190px;
+  height: 158px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 2px;
+  overflow: hidden;
 }
 
 .hero-logo {
-  width: 138px;
-  height: 138px;
-  border-radius: 50%;
-  object-fit: cover;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  width: 186px;
+  height: 186px;
+  object-fit: contain;
 }
 
 .hero-script {
@@ -1102,7 +1098,7 @@ button {
   background: var(--forest);
   color: #fff;
   border-bottom: 3px solid var(--gold);
-  padding: 14px 16px;
+  padding: 10px 16px;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -1125,9 +1121,11 @@ button {
 }
 
 .admin-brand img {
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
+  object-fit: contain;
+  background: var(--forest);
   border: 1.5px solid var(--gold);
 }
 

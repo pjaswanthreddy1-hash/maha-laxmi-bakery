@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Calendar,
   MapPin,
@@ -71,6 +71,84 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
   const [cart, setCart] = useState<Record<string, CartEntry>>({});
   const [modal, setModal] = useState<'none' | 'cart' | 'party' | 'query'>('none');
   const [toast, setToast] = useState<string | null>(null);
+
+  const modalRef = useRef(modal);
+  const searchRef = useRef(search);
+  const dietRef = useRef(dietFilter);
+  const lastBackRef = useRef(0);
+
+  useEffect(() => {
+    modalRef.current = modal;
+  }, [modal]);
+  useEffect(() => {
+    searchRef.current = search;
+  }, [search]);
+  useEffect(() => {
+    dietRef.current = dietFilter;
+  }, [dietFilter]);
+
+  const ensureBackGuard = () => {
+    if (typeof window !== 'undefined' && !window.history.state?.mlbGuard) {
+      window.history.pushState({ mlbGuard: true }, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  const openModal = (next: 'cart' | 'party' | 'query') => {
+    ensureBackGuard();
+    setModal(next);
+  };
+
+  // Handle mobile hardware / swipe Back button gracefully
+  useEffect(() => {
+    const baseUrl = window.location.pathname + window.location.search;
+    if (!window.history.state?.mlbGuard) {
+      window.history.replaceState({ mlbBase: true }, '', baseUrl);
+    }
+
+    // Push guard on first user gesture so Chrome Android does not skip it
+    const onFirstGesture = () => {
+      if (!window.history.state?.mlbGuard) {
+        window.history.pushState({ mlbGuard: true }, '', baseUrl);
+      }
+    };
+    window.addEventListener('pointerdown', onFirstGesture, { passive: true, once: true });
+    window.addEventListener('keydown', onFirstGesture, { passive: true, once: true });
+
+    const onPopState = () => {
+      if (modalRef.current !== 'none') {
+        setModal('none');
+        window.history.pushState({ mlbGuard: true }, '', baseUrl);
+        return;
+      }
+      if (searchRef.current.trim() !== '' || dietRef.current !== 'all') {
+        setSearch('');
+        setDietFilter('all');
+        setToast('Cleared filters');
+        setTimeout(() => setToast((prev) => (prev === 'Cleared filters' ? null : prev)), 1800);
+        window.history.pushState({ mlbGuard: true }, '', baseUrl);
+        return;
+      }
+      const now = Date.now();
+      if (now - lastBackRef.current < 2500) {
+        window.history.back();
+        return;
+      }
+      lastBackRef.current = now;
+      setToast('Press back again to exit');
+      setTimeout(
+        () => setToast((prev) => (prev === 'Press back again to exit' ? null : prev)),
+        2400
+      );
+      window.history.pushState({ mlbGuard: true }, '', baseUrl);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+    };
+  }, []);
 
   // Order form state
   const [custName, setCustName] = useState('');
@@ -302,7 +380,11 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
               key={cat.id}
               href={`#${cat.id}`}
               className={`nav-pill ${activeNav === cat.id ? 'active' : ''}`}
-              onClick={() => setActiveNav(cat.id)}
+              onClick={(e) => {
+                e.preventDefault();
+                setActiveNav(cat.id);
+                document.getElementById(cat.id)?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
               {cat.name}
             </a>
@@ -310,7 +392,11 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
           <a
             href="#party"
             className={`nav-pill ${activeNav === 'party' ? 'active' : ''}`}
-            onClick={() => setActiveNav('party')}
+            onClick={(e) => {
+              e.preventDefault();
+              setActiveNav('party');
+              document.getElementById('party')?.scrollIntoView({ behavior: 'smooth' });
+            }}
           >
             Party Orders
           </a>
@@ -593,10 +679,10 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
             Tell us your theme, guest count &amp; budget — we&apos;ll bake it fresh just for you!
           </p>
           <div className="party-actions">
-            <button type="button" className="btn-primary" onClick={() => setModal('party')}>
+            <button type="button" className="btn-primary" onClick={() => openModal('party')}>
               <Calendar size={16} /> Book Party Order
             </button>
-            <button type="button" className="btn-wa" onClick={() => setModal('query')}>
+            <button type="button" className="btn-wa" onClick={() => openModal('query')}>
               <MessageCircle size={16} /> Send Query
             </button>
           </div>
@@ -673,7 +759,7 @@ export function CustomerMenu({ initialData }: { initialData: MenuData }) {
 
       {/* FLOATING CART BUTTON */}
       {totalCount > 0 && (
-        <button type="button" className="cart-fab" onClick={() => setModal('cart')}>
+        <button type="button" className="cart-fab" onClick={() => openModal('cart')}>
           <ShoppingBag size={18} />
           <span>Cart</span>
           <span className="cart-count">{totalCount}</span>
